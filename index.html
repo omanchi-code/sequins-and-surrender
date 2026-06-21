@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequins & Surrender — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0D0810;
+    --plum:#1C1420;
+    --plum-light:#2A1F2E;
+    --gold:#C9A96A;
+    --gold-bright:#E4C988;
+    --ivory:#EDE6D9;
+    --mauve:#8B6B73;
+    --line: rgba(237,230,217,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--plum);
+    color:var(--ivory);
+    font-family:'Karla', sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NOISE / TEXTURE ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+    opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:28px 6vw;
+    backdrop-filter:blur(6px);
+    background:linear-gradient(to bottom, rgba(13,8,16,0.55), transparent);
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-size:16px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--ivory); opacity:0.85;
+  }
+  .nav-cta{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    border:1px solid var(--line); padding:9px 18px; border-radius:2px;
+    transition:border-color 0.25s, color 0.25s; color:var(--ivory); opacity:0.85;
+  }
+  .nav-cta:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:140px 6vw 80px;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(201,169,106,0.10), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(139,107,115,0.12), transparent 60%),
+      var(--plum);
+  }
+
+  .eyebrow{
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--mauve); margin-bottom:28px; opacity:0;
+    animation:rise 1s ease forwards 0.2s;
+  }
+
+  .title-block{ position:relative; }
+
+  .title-line1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(64px, 13vw, 152px);
+    line-height:0.92;
+    letter-spacing:-0.01em;
+    position:relative;
+    display:inline-block;
+    opacity:0;
+    animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards 0.4s;
+  }
+  .shimmer-text{
+    background:linear-gradient(100deg,
+      #8a6f3f 0%, var(--gold) 18%, var(--gold-bright) 32%,
+      #fff6df 40%, var(--gold-bright) 48%, var(--gold) 62%,
+      #6f5a36 78%, var(--gold) 90%, var(--gold-bright) 100%);
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shimmer 7s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 50%;}
+    100%{background-position:300% 50%;}
+  }
+
+  .title-line2{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(36px, 7vw, 78px);
+    color:var(--ivory);
+    letter-spacing:0;
+    margin-top:6px;
+    opacity:0;
+    animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards 0.7s;
+  }
+  .title-line2 span{color:var(--mauve); font-style:normal; font-weight:400;}
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .subhead{
+    margin-top:36px;
+    max-width:560px;
+    font-size:18px;
+    line-height:1.6;
+    color:rgba(237,230,217,0.78);
+    opacity:0;
+    animation:rise 1s ease forwards 1s;
+  }
+  .subhead strong{color:var(--ivory); font-weight:600;}
+
+  .scroll-cue{
+    margin-top:64px;
+    font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--mauve);
+    opacity:0;
+    animation:rise 1s ease forwards 1.3s;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:36px; background:linear-gradient(to bottom, var(--mauve), transparent);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:120px 6vw;}
+  .section-inner{max-width:760px; margin:0 auto;}
+  .label{
+    font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--mauve); margin-bottom:22px; display:block;
+  }
+  h2{
+    font-family:'Fraunces', serif; font-weight:500; font-size:clamp(28px,4vw,42px);
+    line-height:1.25; margin-bottom:28px; color:var(--ivory);
+  }
+  p.lead{font-size:18px; line-height:1.75; color:rgba(237,230,217,0.82); max-width:620px;}
+
+  /* ---------- THE TENSION (premise) ---------- */
+  .tension{background:var(--void); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .tension-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    max-width:920px; margin:0 auto; border:1px solid var(--line);
+  }
+  .tension-cell{padding:48px 40px; position:relative;}
+  .tension-cell:first-child{border-right:1px solid var(--line);}
+  .tension-cell .tag{font-size:11px; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:18px; display:block;}
+  .tension-cell.sequin .tag{color:var(--gold-bright);}
+  .tension-cell.surrender .tag{color:var(--mauve);}
+  .tension-cell h3{font-family:'Fraunces',serif; font-size:24px; font-weight:500; margin-bottom:14px;}
+  .tension-cell p{font-size:15px; line-height:1.7; color:rgba(237,230,217,0.7);}
+  @media (max-width:640px){
+    .tension-grid{grid-template-columns:1fr;}
+    .tension-cell:first-child{border-right:none; border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- CHAPTERS ---------- */
+  .chapters{background:var(--plum);}
+  .chapter-list{margin-top:48px; display:flex; flex-direction:column;}
+  .chapter-row{
+    display:grid; grid-template-columns:64px 1fr; gap:28px;
+    padding:28px 0; border-top:1px solid var(--line);
+    align-items:baseline;
+  }
+  .chapter-row:last-child{border-bottom:1px solid var(--line);}
+  .chapter-num{font-family:'Fraunces',serif; font-style:italic; font-size:15px; color:var(--mauve);}
+  .chapter-title{font-family:'Fraunces',serif; font-size:21px; font-weight:500; color:var(--ivory); margin-bottom:6px;}
+  .chapter-desc{font-size:14.5px; color:rgba(237,230,217,0.65); line-height:1.6; max-width:520px;}
+
+  /* ---------- AUTHOR / SCRIPTURE ---------- */
+  .scripture{
+    background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,169,106,0.08), transparent), var(--void);
+    text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .verse{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+    font-size:clamp(22px, 3.4vw, 32px); line-height:1.5; color:var(--gold-bright);
+    max-width:680px; margin:0 auto 22px;
+  }
+  .verse-ref{font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--mauve);}
+
+  /* ---------- WAITLIST ---------- */
+  .waitlist{
+    background:var(--plum); text-align:center;
+    position:relative;
+  }
+  .waitlist::before{
+    content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:1px; height:80px; background:linear-gradient(to bottom, transparent, var(--gold));
+  }
+  .waitlist .section-inner{max-width:560px;}
+  .waitlist h2{font-size:clamp(30px,4.4vw,46px);}
+  .waitlist p.lead{margin:0 auto 44px;}
+
+  form{display:flex; flex-direction:column; gap:14px; max-width:420px; margin:0 auto;}
+  .field{
+    display:flex; align-items:center;
+    border:1px solid var(--line); border-radius:2px;
+    background:rgba(237,230,217,0.03);
+    transition:border-color 0.25s, background 0.25s;
+  }
+  .field:focus-within{border-color:var(--gold); background:rgba(201,169,106,0.05);}
+  .field input{
+    flex:1; background:transparent; border:none; outline:none;
+    padding:16px 18px; color:var(--ivory); font-family:'Karla',sans-serif; font-size:15px;
+  }
+  .field input::placeholder{color:rgba(237,230,217,0.38);}
+
+  button[type="submit"]{
+    margin-top:6px;
+    background:var(--gold);
+    color:var(--void);
+    border:none; border-radius:2px;
+    padding:17px 24px;
+    font-family:'Karla',sans-serif; font-weight:600; font-size:13px;
+    letter-spacing:0.14em; text-transform:uppercase;
+    cursor:pointer;
+    transition:background 0.25s, transform 0.15s, box-shadow 0.25s;
+  }
+  button[type="submit"]:hover{background:var(--gold-bright); box-shadow:0 8px 30px rgba(201,169,106,0.25);}
+  button[type="submit"]:active{transform:scale(0.98);}
+  button[type="submit"]:disabled{opacity:0.6; cursor:default;}
+  button[type="submit"]:focus-visible, .field input:focus-visible, .nav-cta:focus-visible{
+    outline:2px solid var(--gold-bright); outline-offset:3px;
+  }
+
+  .micro{font-size:12px; color:rgba(237,230,217,0.45); margin-top:18px;}
+  .count{font-size:13px; color:var(--mauve); margin-top:30px; letter-spacing:0.04em;}
+  .count strong{color:var(--gold-bright); font-weight:600;}
+
+  .success{
+    display:none; flex-direction:column; align-items:center; gap:14px;
+    padding:36px 10px;
+  }
+  .success.show{display:flex;}
+  .success-mark{
+    font-family:'Fraunces',serif; font-style:italic; font-size:26px; color:var(--gold-bright);
+  }
+  .success p{font-size:14.5px; color:rgba(237,230,217,0.7); max-width:380px; line-height:1.6;}
+
+  .error-msg{font-size:13px; color:#d98a8a; min-height:18px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 6vw; text-align:center; border-top:1px solid var(--line);
+    font-size:12px; color:rgba(237,230,217,0.4); letter-spacing:0.04em;
+  }
+
+  ::selection{background:var(--gold); color:var(--void);}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-mark">Sequins & Surrender</div>
+  <a href="#waitlist" class="nav-cta">Join the List</a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">A Book For The Believer Who Has Outgrown The Basics</div>
+  <div class="title-block">
+    <span class="title-line1"><span class="shimmer-text">Sequins</span></span>
+    <div class="title-line2">&amp; <span>Surrender</span></div>
+  </div>
+  <p class="subhead">A journey from performance and pretense to authentic faith — <strong>coming soon.</strong> Be the first to know when it's available, and receive the opening chapter free.</p>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="tension">
+  <div class="section-inner" style="text-align:center; margin-bottom:8px;">
+    <span class="label" style="text-align:center;">The Premise</span>
+    <h2 style="max-width:680px; margin:0 auto 48px;">Every sequin catches light. <em style="font-style:italic; color:var(--mauve);">Not every shine is glory.</em></h2>
+  </div>
+  <div class="tension-grid">
+    <div class="tension-cell sequin">
+      <span class="tag">What We Perform</span>
+      <h3>The Costume</h3>
+      <p>Greed dressed as ambition. Faith confessed but not lived. Prosperity chased as a destination instead of received as an assignment. The version of belief that photographs well.</p>
+    </div>
+    <div class="tension-cell surrender">
+      <span class="tag">What We're Called To</span>
+      <h3>The Posture</h3>
+      <p>A heart purified of materialism. A faith that costs something. A prosperity that covers spirit, soul, and body — and a surrender that finally stops negotiating with God.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapters">
+  <div class="section-inner">
+    <span class="label">Inside The Book</span>
+    <h2>Four conversations most pulpits<br>never finish.</h2>
+    <p class="lead">This isn't a devotional for spiritual beginners. It's a confrontation — gentle, scriptural, and overdue — for believers ready to go from milk to meat.</p>
+
+    <div class="chapter-list">
+      <div class="chapter-row">
+        <span class="chapter-num">I.</span>
+        <div>
+          <div class="chapter-title">The Spirit of Greed</div>
+          <div class="chapter-desc">Unmasking covetousness when it wears the costume of ambition, hustle, and "vision."</div>
+        </div>
+      </div>
+      <div class="chapter-row">
+        <span class="chapter-num">II.</span>
+        <div>
+          <div class="chapter-title">True Prosperity</div>
+          <div class="chapter-desc">A biblical redefinition of wealth that covers spirit, soul, and body — not just your bank account.</div>
+        </div>
+      </div>
+      <div class="chapter-row">
+        <span class="chapter-num">III.</span>
+        <div>
+          <div class="chapter-title">Artificial Faith vs. Real Faith</div>
+          <div class="chapter-desc">The difference between belief that performs for people and belief that answers only to God.</div>
+        </div>
+      </div>
+      <div class="chapter-row">
+        <span class="chapter-num">IV.</span>
+        <div>
+          <div class="chapter-title">Surrender as a Lifestyle</div>
+          <div class="chapter-desc">Why partial surrender is the most dangerous spiritual position a believer can hold — and how to release the rest.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scripture">
+  <div class="section-inner">
+    <p class="verse">"Therefore let us move beyond the elementary teachings about Christ and be taken forward to maturity."</p>
+    <p class="verse-ref">Hebrews 6:1</p>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist">
+  <div class="section-inner">
+    <span class="label" style="text-align:center;">Be First To Know</span>
+    <h2>Join the Waitlist</h2>
+    <p class="lead">Get notified the moment <em style="font-style:italic;">Sequins &amp; Surrender</em> launches, plus a free excerpt from Chapter One — delivered to your inbox.</p>
+
+    <form id="waitlist-form" novalidate>
+      <div class="field">
+        <input type="text" id="name" placeholder="First name" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <input type="email" id="email" placeholder="Email address" autocomplete="email" required>
+      </div>
+      <button type="submit" id="submit-btn">Join the Waitlist</button>
+      <div class="error-msg" id="error-msg"></div>
+    </form>
+
+    <div class="success" id="success-block">
+      <div class="success-mark">You're on the list.</div>
+      <p>Watch your inbox — your free excerpt from Chapter One is on its way, and you'll be the first to know the moment the book goes live.</p>
+    </div>
+
+    <p class="micro">No spam. Unsubscribe anytime. Just the launch date, a free chapter, and nothing else.</p>
+  </div>
+</section>
+
+<footer>
+  Sequins &amp; Surrender · A Book on Faith, Greed, and the Cost of True Prosperity
+</footer>
+
+<script>
+(function(){
+  const WEB3FORMS_ACCESS_KEY = 'c5b01dd8-3c98-4b84-a196-9ac1e8bf6e1e';
+
+  const form = document.getElementById('waitlist-form');
+  const successBlock = document.getElementById('success-block');
+  const errorMsg = document.getElementById('error-msg');
+  const submitBtn = document.getElementById('submit-btn');
+
+  function isValidEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    errorMsg.textContent = '';
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if(!isValidEmail(email)){
+      errorMsg.textContent = 'Please enter a valid email address.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Joining…';
+
+    try{
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: 'New Sequins & Surrender waitlist signup',
+          from_name: 'Sequins & Surrender Waitlist',
+          name: name,
+          email: email
+        })
+      });
+
+      const result = await response.json();
+
+      if(result.success){
+        form.style.display = 'none';
+        successBlock.classList.add('show');
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    }catch(err){
+      errorMsg.textContent = "Something went wrong — please try again in a moment.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Join the Waitlist';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
